@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)file:///C:/Users/lafi3/%D9%85%D9%84%D9%81%D8%A7%D8%AA%D9%8A/ANN_quiz_form_50_questions.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار ANN - 50 سؤال</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --good-bg: #dcfce7;
+      --good: #166534;
+      --bad-bg: #fee2e2;
+      --bad: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0891b2);
+      color: white;
+      padding: 28px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 28px; }
+    header p { margin: 0; opacity: .95; }
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .panel, .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+      margin-bottom: 16px;
+    }
+    .student-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label.input-label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
+    .question-title {
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .option {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      background: #fff;
+      transition: .15s ease;
+    }
+    .option:hover { border-color: #93c5fd; background: #f8fbff; }
+    .option input { margin-left: 8px; transform: scale(1.1); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+      position: sticky;
+      bottom: 0;
+      background: rgba(245, 247, 251, .92);
+      backdrop-filter: blur(8px);
+      padding: 12px 0;
+      z-index: 3;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary { background: var(--primary); color: #fff; }
+    .primary:hover { background: var(--primary-dark); }
+    .secondary { background: #e5e7eb; color: #111827; }
+    .result {
+      display: none;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .result.good { background: var(--good-bg); color: var(--good); }
+    .result.mid { background: var(--warn-bg); color: var(--warn); }
+    .result.bad { background: var(--bad-bg); color: var(--bad); }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .feedback.correct { background: var(--good-bg); color: var(--good); }
+    .feedback.wrong { background: var(--bad-bg); color: var(--bad); }
+    .feedback.unanswered { background: var(--warn-bg); color: var(--warn); }
+    .correct-option {
+      border-color: #22c55e !important;
+      background: #f0fdf4 !important;
+    }
+    .wrong-option {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .metric {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .metric strong { display: block; font-size: 22px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    @media (max-width: 700px) {
+      .student-row, .summary-grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 23px; }
+    }
+    @media print {
+      .actions, button { display: none; }
+      body { background: white; }
+      .question-card, .panel { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>اختبار ANN - الشبكات العصبية الاصطناعية</h1>
+    <p>50 سؤال اختيار من متعدد مع إظهار الصح والخطأ والنتيجة النهائية للطالب</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 style="margin-top:0">بيانات الطالب</h2>
+      <div class="student-row">
+        <div>
+          <label class="input-label" for="studentName">اسم الطالب</label>
+          <input id="studentName" type="text" placeholder="اكتب اسم الطالب">
+        </div>
+        <div>
+          <label class="input-label" for="studentId">الرقم الجامعي / الشعبة</label>
+          <input id="studentId" type="text" placeholder="اختياري">
+        </div>
+      </div>
+      <p class="muted">بعد الضغط على زر التصحيح ستظهر نتيجة كل سؤال والنتيجة النهائية.</p>
+    </section>
+
+    <div id="quiz"><section class="question-card" id="qcard-0"><div class="question-title">1. ما الهدف الأساسي من الذكاء الاصطناعي؟</div><label class="option" id="q0-opt0"><input type="radio" name="q0" value="0"> أ) تخزين الملفات فقط</label><label class="option" id="q0-opt1"><input type="radio" name="q0" value="1"> ب) تطوير أنظمة تنفذ مهام تتطلب قدرات ذهنية شبيهة بالبشر</label><label class="option" id="q0-opt2"><input type="radio" name="q0" value="2"> ج) استبدال قواعد البيانات</label><label class="option" id="q0-opt3"><input type="radio" name="q0" value="3"> د) تشغيل الأجهزة دون بيانات</label><div class="feedback correct" id="feedback-0" style="display: none;"></div></section><section class="question-card" id="qcard-1"><div class="question-title">2. أي مما يلي يعد فرعًا رئيسيًا من الذكاء الاصطناعي؟</div><label class="option" id="q1-opt0"><input type="radio" name="q1" value="0"> أ) التعلم الآلي</label><label class="option" id="q1-opt1"><input type="radio" name="q1" value="1"> ب) الطباعة</label><label class="option" id="q1-opt2"><input type="radio" name="q1" value="2"> ج) التشفير اليدوي</label><label class="option" id="q1-opt3"><input type="radio" name="q1" value="3"> د) تصميم الشعارات</label><div class="feedback correct" id="feedback-1" style="display: none;"></div></section><section class="question-card" id="qcard-2"><div class="question-title">3. في التعلم الآلي، يتعلم النظام عادةً من:</div><label class="option" id="q2-opt0"><input type="radio" name="q2" value="0"> أ) الألوان فقط</label><label class="option" id="q2-opt1"><input type="radio" name="q2" value="1"> ب) البيانات والأمثلة السابقة</label><label class="option" id="q2-opt2"><input type="radio" name="q2" value="2"> ج) أسماء الملفات</label><label class="option" id="q2-opt3"><input type="radio" name="q2" value="3"> د) سرعة المعالج فقط</label><div class="feedback correct" id="feedback-2" style="display: none;"></div></section><section class="question-card" id="qcard-3"><div class="question-title">4. ما المقصود بالنموذج Model في تعلم الآلة؟</div><label class="option" id="q3-opt0"><input type="radio" name="q3" value="0"> أ) ملف صور</label><label class="option" id="q3-opt1"><input type="radio" name="q3" value="1"> ب) القواعد أو العلاقات التي تعلمها النظام من البيانات</label><label class="option" id="q3-opt2"><input type="radio" name="q3" value="2"> ج) جهاز إدخال</label><label class="option" id="q3-opt3"><input type="radio" name="q3" value="3"> د) قاعدة بيانات فارغة</label><div class="feedback correct" id="feedback-3" style="display: none;"></div></section><section class="question-card" id="qcard-4"><div class="question-title">5. إذا تعلم النظام من الأزواج: 2→4، 4→8، 6→12، فما القيمة المتوقعة عند 10؟</div><label class="option" id="q4-opt0"><input type="radio" name="q4" value="0"> أ) 10</label><label class="option" id="q4-opt1"><input type="radio" name="q4" value="1"> ب) 15</label><label class="option" id="q4-opt2"><input type="radio" name="q4" value="2"> ج) 20</label><label class="option" id="q4-opt3"><input type="radio" name="q4" value="3"> د) 30</label><div class="feedback correct" id="feedback-4" style="display: none;"></div></section><section class="question-card" id="qcard-5"><div class="question-title">6. تدريب نظام على رسائل مصنفة مسبقًا Spam / Not Spam يعد مثالًا على:</div><label class="option" id="q5-opt0"><input type="radio" name="q5" value="0"> أ) التعلم المراقب</label><label class="option" id="q5-opt1"><input type="radio" name="q5" value="1"> ب) التعلم غير المراقب</label><label class="option" id="q5-opt2"><input type="radio" name="q5" value="2"> ج) التعلم المعزز فقط</label><label class="option" id="q5-opt3"><input type="radio" name="q5" value="3"> د) تنظيف البيانات</label><div class="feedback correct" id="feedback-5" style="display: none;"></div></section><section class="question-card" id="qcard-6"><div class="question-title">7. التعلم غير المراقب يعتمد على بيانات:</div><label class="option" id="q6-opt0"><input type="radio" name="q6" value="0"> أ) مسماة بالكامل</label><label class="option" id="q6-opt1"><input type="radio" name="q6" value="1"> ب) غير مسماة</label><label class="option" id="q6-opt2"><input type="radio" name="q6" value="2"> ج) محذوفة</label><label class="option" id="q6-opt3"><input type="radio" name="q6" value="3"> د) اختبار فقط</label><div class="feedback correct" id="feedback-6" style="display: none;"></div></section><section class="question-card" id="qcard-7"><div class="question-title">8. أي مثال يناسب التعلم غير المراقب؟</div><label class="option" id="q7-opt0"><input type="radio" name="q7" value="0"> أ) تصنيف صور قطط وكلاب مع تسميات</label><label class="option" id="q7-opt1"><input type="radio" name="q7" value="1"> ب) تجميع العملاء حسب سلوك الشراء</label><label class="option" id="q7-opt2"><input type="radio" name="q7" value="2"> ج) تدريب سيارة بمكافآت وعقوبات</label><label class="option" id="q7-opt3"><input type="radio" name="q7" value="3"> د) حساب دالة الخسارة</label><div class="feedback correct" id="feedback-7" style="display: none;"></div></section><section class="question-card" id="qcard-8"><div class="question-title">9. التعلم شبه المراقب يستخدم:</div><label class="option" id="q8-opt0"><input type="radio" name="q8" value="0"> أ) بيانات مسماة فقط</label><label class="option" id="q8-opt1"><input type="radio" name="q8" value="1"> ب) بيانات غير مسماة فقط</label><label class="option" id="q8-opt2"><input type="radio" name="q8" value="2"> ج) كمية صغيرة مسماة وكمية كبيرة غير مسماة</label><label class="option" id="q8-opt3"><input type="radio" name="q8" value="3"> د) بيانات اختبار فقط</label><div class="feedback correct" id="feedback-8" style="display: none;"></div></section><section class="question-card" id="qcard-9"><div class="question-title">10. التعلم المعزز يعتمد أساسًا على:</div><label class="option" id="q9-opt0"><input type="radio" name="q9" value="0"> أ) التجربة والخطأ والمكافآت والعقوبات</label><label class="option" id="q9-opt1"><input type="radio" name="q9" value="1"> ب) حذف البيانات</label><label class="option" id="q9-opt2"><input type="radio" name="q9" value="2"> ج) ترتيب الأعمدة</label><label class="option" id="q9-opt3"><input type="radio" name="q9" value="3"> د) الرسم البياني فقط</label><div class="feedback correct" id="feedback-9" style="display: none;"></div></section><section class="question-card" id="qcard-10"><div class="question-title">11. ما وظيفة بيانات التدريب؟</div><label class="option" id="q10-opt0"><input type="radio" name="q10" value="0"> أ) تعليم النموذج واكتشاف الأنماط</label><label class="option" id="q10-opt1"><input type="radio" name="q10" value="1"> ب) حذف النموذج</label><label class="option" id="q10-opt2"><input type="radio" name="q10" value="2"> ج) منع التنبؤ</label><label class="option" id="q10-opt3"><input type="radio" name="q10" value="3"> د) تغيير اسم المشروع</label><div class="feedback correct" id="feedback-10" style="display: none;"></div></section><section class="question-card" id="qcard-11"><div class="question-title">12. خوارزمية التعلم هي:</div><label class="option" id="q11-opt0"><input type="radio" name="q11" value="0"> أ) طريقة رياضية وإجرائية يتبعها النموذج للتعلم</label><label class="option" id="q11-opt1"><input type="radio" name="q11" value="1"> ب) صورة في العرض</label><label class="option" id="q11-opt2"><input type="radio" name="q11" value="2"> ج) نوع من الملفات</label><label class="option" id="q11-opt3"><input type="radio" name="q11" value="3"> د) قيمة عشوائية لا تتغير</label><div class="feedback correct" id="feedback-11" style="display: none;"></div></section><section class="question-card" id="qcard-12"><div class="question-title">13. دالة الخسارة Loss Function تقيس:</div><label class="option" id="q12-opt0"><input type="radio" name="q12" value="0"> أ) حجم الملف</label><label class="option" id="q12-opt1"><input type="radio" name="q12" value="1"> ب) مقدار الخطأ بين التوقع والقيمة الحقيقية</label><label class="option" id="q12-opt2"><input type="radio" name="q12" value="2"> ج) عدد الصفحات</label><label class="option" id="q12-opt3"><input type="radio" name="q12" value="3"> د) سرعة الإنترنت</label><div class="feedback correct" id="feedback-12" style="display: none;"></div></section><section class="question-card" id="qcard-13"><div class="question-title">14. الهدف من التحسين Optimization هو:</div><label class="option" id="q13-opt0"><input type="radio" name="q13" value="0"> أ) زيادة الخطأ</label><label class="option" id="q13-opt1"><input type="radio" name="q13" value="1"> ب) تقليل قيمة دالة الخسارة بتعديل المعاملات</label><label class="option" id="q13-opt2"><input type="radio" name="q13" value="2"> ج) حذف بيانات التدريب</label><label class="option" id="q13-opt3"><input type="radio" name="q13" value="3"> د) إيقاف النموذج قبل التدريب</label><div class="feedback correct" id="feedback-13" style="display: none;"></div></section><section class="question-card" id="qcard-14"><div class="question-title">15. أي مرحلة تأتي أولًا في دورة حياة تعلم الآلة؟</div><label class="option" id="q14-opt0"><input type="radio" name="q14" value="0"> أ) نشر النموذج</label><label class="option" id="q14-opt1"><input type="radio" name="q14" value="1"> ب) تحديد المشكلة</label><label class="option" id="q14-opt2"><input type="radio" name="q14" value="2"> ج) مراقبة النموذج</label><label class="option" id="q14-opt3"><input type="radio" name="q14" value="3"> د) تحسين المعاملات</label><div class="feedback correct" id="feedback-14" style="display: none;"></div></section><section class="question-card" id="qcard-15"><div class="question-title">16. الهدف من تنظيف البيانات هو معالجة:</div><label class="option" id="q15-opt0"><input type="radio" name="q15" value="0"> أ) القيم المفقودة والشاذة والتكرار والضوضاء</label><label class="option" id="q15-opt1"><input type="radio" name="q15" value="1"> ب) لون المخطط فقط</label><label class="option" id="q15-opt2"><input type="radio" name="q15" value="2"> ج) اسم النموذج فقط</label><label class="option" id="q15-opt3"><input type="radio" name="q15" value="3"> د) نوع المعالج</label><div class="feedback correct" id="feedback-15" style="display: none;"></div></section><section class="question-card" id="qcard-16"><div class="question-title">17. التحليل الاستكشافي للبيانات EDA يهدف إلى:</div><label class="option" id="q16-opt0"><input type="radio" name="q16" value="0"> أ) فهم بنية البيانات والعلاقات والأنماط</label><label class="option" id="q16-opt1"><input type="radio" name="q16" value="1"> ب) تدريب النموذج مباشرة دون فحص</label><label class="option" id="q16-opt2"><input type="radio" name="q16" value="2"> ج) حذف كل الأعمدة</label><label class="option" id="q16-opt3"><input type="radio" name="q16" value="3"> د) اختيار اسم المشروع</label><div class="feedback correct" id="feedback-16" style="display: none;"></div></section><section class="question-card" id="qcard-17"><div class="question-title">18. في تقسيم البيانات Train/Validation/Test، تستخدم بيانات Test من أجل:</div><label class="option" id="q17-opt0"><input type="radio" name="q17" value="0"> أ) تدريب النموذج</label><label class="option" id="q17-opt1"><input type="radio" name="q17" value="1"> ب) تقييم الأداء الحقيقي بعد اكتمال البناء</label><label class="option" id="q17-opt2"><input type="radio" name="q17" value="2"> ج) حذف النموذج</label><label class="option" id="q17-opt3"><input type="radio" name="q17" value="3"> د) زيادة التحيز</label><div class="feedback correct" id="feedback-17" style="display: none;"></div></section><section class="question-card" id="qcard-18"><div class="question-title">19. في مثال الرسائل المزعجة، مقياس Recall مهم لأنه يقيس:</div><label class="option" id="q18-opt0"><input type="radio" name="q18" value="0"> أ) حجم الرسالة</label><label class="option" id="q18-opt1"><input type="radio" name="q18" value="1"> ب) قدرة النموذج على اكتشاف الحالات الإيجابية الحقيقية</label><label class="option" id="q18-opt2"><input type="radio" name="q18" value="2"> ج) عدد الأعمدة</label><label class="option" id="q18-opt3"><input type="radio" name="q18" value="3"> د) زمن التدريب فقط</label><div class="feedback correct" id="feedback-18" style="display: none;"></div></section><section class="question-card" id="qcard-19"><div class="question-title">20. الشبكات العصبية الاصطناعية ANN مستوحاة من:</div><label class="option" id="q19-opt0"><input type="radio" name="q19" value="0"> أ) قواعد البيانات</label><label class="option" id="q19-opt1"><input type="radio" name="q19" value="1"> ب) الدماغ البشري والخلايا العصبية</label><label class="option" id="q19-opt2"><input type="radio" name="q19" value="2"> ج) الطابعات</label><label class="option" id="q19-opt3"><input type="radio" name="q19" value="3"> د) الجداول فقط</label><div class="feedback correct" id="feedback-19" style="display: none;"></div></section><section class="question-card" id="qcard-20"><div class="question-title">21. تتكون ANN عادةً من:</div><label class="option" id="q20-opt0"><input type="radio" name="q20" value="0"> أ) طبقة إدخال وطبقات مخفية وطبقة إخراج</label><label class="option" id="q20-opt1"><input type="radio" name="q20" value="1"> ب) ملف واحد فقط</label><label class="option" id="q20-opt2"><input type="radio" name="q20" value="2"> ج) جدول Excel فقط</label><label class="option" id="q20-opt3"><input type="radio" name="q20" value="3"> د) ذاكرة خارجية فقط</label><div class="feedback correct" id="feedback-20" style="display: none;"></div></section><section class="question-card" id="qcard-21"><div class="question-title">22. تتعلم الشبكات العصبية من خلال:</div><label class="option" id="q21-opt0"><input type="radio" name="q21" value="0"> أ) تعديل الأوزان بين العقد</label><label class="option" id="q21-opt1"><input type="radio" name="q21" value="1"> ب) تغيير اسم الأعمدة فقط</label><label class="option" id="q21-opt2"><input type="radio" name="q21" value="2"> ج) حذف الطبقات</label><label class="option" id="q21-opt3"><input type="radio" name="q21" value="3"> د) إلغاء المدخلات</label><div class="feedback correct" id="feedback-21" style="display: none;"></div></section><section class="question-card" id="qcard-22"><div class="question-title">23. ما الفرق الأساسي بين ANN والدماغ البشري؟</div><label class="option" id="q22-opt0"><input type="radio" name="q22" value="0"> أ) ANN نسخة مطابقة للدماغ</label><label class="option" id="q22-opt1"><input type="radio" name="q22" value="1"> ب) ANN تبسيط مستوحى من الدماغ وليست محاكاة دقيقة</label><label class="option" id="q22-opt2"><input type="radio" name="q22" value="2"> ج) الدماغ لا يتعلم</label><label class="option" id="q22-opt3"><input type="radio" name="q22" value="3"> د) ANN لا تحتوي على أوزان</label><div class="feedback correct" id="feedback-22" style="display: none;"></div></section><section class="question-card" id="qcard-23"><div class="question-title">24. التعلم العميق Deep Learning يتميز بأنه:</div><label class="option" id="q23-opt0"><input type="radio" name="q23" value="0"> أ) يستخدم طبقات مخفية كثيرة</label><label class="option" id="q23-opt1"><input type="radio" name="q23" value="1"> ب) لا يستخدم بيانات</label><label class="option" id="q23-opt2"><input type="radio" name="q23" value="2"> ج) يعمل دون نموذج</label><label class="option" id="q23-opt3"><input type="radio" name="q23" value="3"> د) لا يحتاج تدريبًا</label><div class="feedback correct" id="feedback-23" style="display: none;"></div></section><section class="question-card" id="qcard-24"><div class="question-title">25. من مزايا التعلم العميق أنه:</div><label class="option" id="q24-opt0"><input type="radio" name="q24" value="0"> أ) يستخرج الميزات تلقائيًا من البيانات الخام</label><label class="option" id="q24-opt1"><input type="radio" name="q24" value="1"> ب) يمنع استخدام الصور</label><label class="option" id="q24-opt2"><input type="radio" name="q24" value="2"> ج) لا يعمل مع النصوص</label><label class="option" id="q24-opt3"><input type="radio" name="q24" value="3"> د) يعمل فقط مع البيانات الصغيرة جدًا</label><div class="feedback correct" id="feedback-24" style="display: none;"></div></section><section class="question-card" id="qcard-25"><div class="question-title">26. الخلية العصبية الاصطناعية تتكون من:</div><label class="option" id="q25-opt0"><input type="radio" name="q25" value="0"> أ) مدخلات، أوزان، انحياز، مجموع موزون، دالة تنشيط، مخرج</label><label class="option" id="q25-opt1"><input type="radio" name="q25" value="1"> ب) صورة وصوت فقط</label><label class="option" id="q25-opt2"><input type="radio" name="q25" value="2"> ج) جدول واسم ملف</label><label class="option" id="q25-opt3"><input type="radio" name="q25" value="3"> د) معالج وذاكرة فقط</label><div class="feedback correct" id="feedback-25" style="display: none;"></div></section><section class="question-card" id="qcard-26"><div class="question-title">27. وظيفة الأوزان Weights هي:</div><label class="option" id="q26-opt0"><input type="radio" name="q26" value="0"> أ) تحديد أهمية كل مدخل في التأثير على الناتج</label><label class="option" id="q26-opt1"><input type="radio" name="q26" value="1"> ب) حذف المدخلات</label><label class="option" id="q26-opt2"><input type="radio" name="q26" value="2"> ج) تحويل النص إلى صورة</label><label class="option" id="q26-opt3"><input type="radio" name="q26" value="3"> د) منع التعلم</label><div class="feedback correct" id="feedback-26" style="display: none;"></div></section><section class="question-card" id="qcard-27"><div class="question-title">28. الانحياز Bias يضاف إلى المجموع الموزون من أجل:</div><label class="option" id="q27-opt0"><input type="radio" name="q27" value="0"> أ) زيادة المرونة في اتخاذ القرار</label><label class="option" id="q27-opt1"><input type="radio" name="q27" value="1"> ب) حذف النموذج</label><label class="option" id="q27-opt2"><input type="radio" name="q27" value="2"> ج) تقليل عدد الصفحات</label><label class="option" id="q27-opt3"><input type="radio" name="q27" value="3"> د) جعل كل الأوزان صفرًا</label><div class="feedback correct" id="feedback-27" style="display: none;"></div></section><section class="question-card" id="qcard-28"><div class="question-title">29. دالة التنشيط Activation Function تساعد الشبكة على:</div><label class="option" id="q28-opt0"><input type="radio" name="q28" value="0"> أ) إدخال لاخطية واتخاذ قرار مناسب</label><label class="option" id="q28-opt1"><input type="radio" name="q28" value="1"> ب) حذف البيانات</label><label class="option" id="q28-opt2"><input type="radio" name="q28" value="2"> ج) جعل كل العلاقات خطية فقط</label><label class="option" id="q28-opt3"><input type="radio" name="q28" value="3"> د) إلغاء المخرجات</label><div class="feedback correct" id="feedback-28" style="display: none;"></div></section><section class="question-card" id="qcard-29"><div class="question-title">30. إذا أزلنا دوال التنشيط من شبكة عميقة، فإنها غالبًا تصبح مكافئة تقريبًا لـ:</div><label class="option" id="q29-opt0"><input type="radio" name="q29" value="0"> أ) نموذج خطي مهما زاد عدد الطبقات</label><label class="option" id="q29-opt1"><input type="radio" name="q29" value="1"> ب) نموذج غير محدود التعقيد</label><label class="option" id="q29-opt2"><input type="radio" name="q29" value="2"> ج) قاعدة بيانات</label><label class="option" id="q29-opt3"><input type="radio" name="q29" value="3"> د) مصفوفة ارتباط فقط</label><div class="feedback correct" id="feedback-29" style="display: none;"></div></section><section class="question-card" id="qcard-30"><div class="question-title">31. متجه الميزات Feature Vector يمثل:</div><label class="option" id="q30-opt0"><input type="radio" name="q30" value="0"> أ) القيم الرقمية التي تصف عينة واحدة للنموذج</label><label class="option" id="q30-opt1"><input type="radio" name="q30" value="1"> ب) اسم الطالب فقط</label><label class="option" id="q30-opt2"><input type="radio" name="q30" value="2"> ج) مخرجات النموذج فقط</label><label class="option" id="q30-opt3"><input type="radio" name="q30" value="3"> د) عدد الحقب فقط</label><div class="feedback correct" id="feedback-30" style="display: none;"></div></section><section class="question-card" id="qcard-31"><div class="question-title">32. في بناء مدخلات النموذج، الرمز X يشير عادةً إلى:</div><label class="option" id="q31-opt0"><input type="radio" name="q31" value="0"> أ) الميزات أو المدخلات</label><label class="option" id="q31-opt1"><input type="radio" name="q31" value="1"> ب) المتغير الهدف</label><label class="option" id="q31-opt2"><input type="radio" name="q31" value="2"> ج) دالة الخسارة</label><label class="option" id="q31-opt3"><input type="radio" name="q31" value="3"> د) المخرجات النهائية فقط</label><div class="feedback correct" id="feedback-31" style="display: none;"></div></section><section class="question-card" id="qcard-32"><div class="question-title">33. الرمز y في بناء النموذج يشير غالبًا إلى:</div><label class="option" id="q32-opt0"><input type="radio" name="q32" value="0"> أ) المتغير الهدف أو التسمية الصحيحة</label><label class="option" id="q32-opt1"><input type="radio" name="q32" value="1"> ب) عدد الأعمدة</label><label class="option" id="q32-opt2"><input type="radio" name="q32" value="2"> ج) معدل التعلم</label><label class="option" id="q32-opt3"><input type="radio" name="q32" value="3"> د) حجم الدفعة</label><div class="feedback correct" id="feedback-32" style="display: none;"></div></section><section class="question-card" id="qcard-33"><div class="question-title">34. في التحليل الاستكشافي، df.shape يعطي:</div><label class="option" id="q33-opt0"><input type="radio" name="q33" value="0"> أ) عدد الصفوف والأعمدة</label><label class="option" id="q33-opt1"><input type="radio" name="q33" value="1"> ب) دقة النموذج</label><label class="option" id="q33-opt2"><input type="radio" name="q33" value="2"> ج) قيمة الخسارة</label><label class="option" id="q33-opt3"><input type="radio" name="q33" value="3"> د) عدد الطبقات المخفية</label><div class="feedback correct" id="feedback-33" style="display: none;"></div></section><section class="question-card" id="qcard-34"><div class="question-title">35. فحص القيم المفقودة مهم لأنه:</div><label class="option" id="q34-opt0"><input type="radio" name="q34" value="0"> أ) يكشف نقصًا قد يؤثر على التدريب والتحليل</label><label class="option" id="q34-opt1"><input type="radio" name="q34" value="1"> ب) يزيد حجم البيانات فقط</label><label class="option" id="q34-opt2"><input type="radio" name="q34" value="2"> ج) يغير نوع دالة التنشيط</label><label class="option" id="q34-opt3"><input type="radio" name="q34" value="3"> د) يحذف النموذج تلقائيًا</label><div class="feedback correct" id="feedback-34" style="display: none;"></div></section><section class="question-card" id="qcard-35"><div class="question-title">36. Pearson Correlation مناسب غالبًا لـ:</div><label class="option" id="q35-opt0"><input type="radio" name="q35" value="0"> أ) العلاقات الخطية والبيانات الرقمية</label><label class="option" id="q35-opt1"><input type="radio" name="q35" value="1"> ب) الصور غير الرقمية فقط</label><label class="option" id="q35-opt2"><input type="radio" name="q35" value="2"> ج) النصوص الخام فقط</label><label class="option" id="q35-opt3"><input type="radio" name="q35" value="3"> د) العلاقات العشوائية فقط</label><div class="feedback correct" id="feedback-35" style="display: none;"></div></section><section class="question-card" id="qcard-36"><div class="question-title">37. Spearman Correlation مناسب عندما تكون العلاقة:</div><label class="option" id="q36-opt0"><input type="radio" name="q36" value="0"> أ) رتبية أو ليست خطية تمامًا</label><label class="option" id="q36-opt1"><input type="radio" name="q36" value="1"> ب) خطية فقط</label><label class="option" id="q36-opt2"><input type="radio" name="q36" value="2"> ج) بلا ترتيب</label><label class="option" id="q36-opt3"><input type="radio" name="q36" value="3"> د) بين صور فقط</label><div class="feedback correct" id="feedback-36" style="display: none;"></div></section><section class="question-card" id="qcard-37"><div class="question-title">38. التغذية الأمامية Forward Propagation تعني:</div><label class="option" id="q37-opt0"><input type="radio" name="q37" value="0"> أ) انتقال المدخلات عبر الطبقات لإنتاج توقع</label><label class="option" id="q37-opt1"><input type="radio" name="q37" value="1"> ب) تعديل الأوزان بعد الخطأ فقط</label><label class="option" id="q37-opt2"><input type="radio" name="q37" value="2"> ج) حذف الخسارة</label><label class="option" id="q37-opt3"><input type="radio" name="q37" value="3"> د) تقسيم البيانات</label><div class="feedback correct" id="feedback-37" style="display: none;"></div></section><section class="question-card" id="qcard-38"><div class="question-title">39. داخل الطبقة الكثيفة Dense Layer يتم عادةً حساب:</div><label class="option" id="q38-opt0"><input type="radio" name="q38" value="0"> أ) المجموع الموزون ثم تطبيق دالة التنشيط</label><label class="option" id="q38-opt1"><input type="radio" name="q38" value="1"> ب) حذف كل المدخلات</label><label class="option" id="q38-opt2"><input type="radio" name="q38" value="2"> ج) حفظ الملف فقط</label><label class="option" id="q38-opt3"><input type="radio" name="q38" value="3"> د) إيقاف التدريب</label><div class="feedback correct" id="feedback-38" style="display: none;"></div></section><section class="question-card" id="qcard-39"><div class="question-title">40. التقييس Scaling يساعد في الشبكات العصبية لأنه:</div><label class="option" id="q39-opt0"><input type="radio" name="q39" value="0"> أ) يجعل القيم في نطاق مناسب ويسهل التدريب</label><label class="option" id="q39-opt1"><input type="radio" name="q39" value="1"> ب) يحذف الهدف y</label><label class="option" id="q39-opt2"><input type="radio" name="q39" value="2"> ج) يمنع استخدام دوال التنشيط</label><label class="option" id="q39-opt3"><input type="radio" name="q39" value="3"> د) يجعل النموذج لا يحتاج بيانات</label><div class="feedback correct" id="feedback-39" style="display: none;"></div></section><section class="question-card" id="qcard-40"><div class="question-title">41. التنبؤ قبل التدريب يكون غالبًا غير موثوق لأن:</div><label class="option" id="q40-opt0"><input type="radio" name="q40" value="0"> أ) الأوزان لم تتعلم بعد من البيانات</label><label class="option" id="q40-opt1"><input type="radio" name="q40" value="1"> ب) دالة الخسارة غير موجودة دائمًا</label><label class="option" id="q40-opt2"><input type="radio" name="q40" value="2"> ج) البيانات تكون محذوفة</label><label class="option" id="q40-opt3"><input type="radio" name="q40" value="3"> د) لا توجد طبقات إدخال</label><div class="feedback correct" id="feedback-40" style="display: none;"></div></section><section class="question-card" id="qcard-41"><div class="question-title">42. عند التنبؤ بقيمة رقمية مستمرة مثل سعر منزل، دالة الخسارة المناسبة غالبًا هي:</div><label class="option" id="q41-opt0"><input type="radio" name="q41" value="0"> أ) Mean Squared Error</label><label class="option" id="q41-opt1"><input type="radio" name="q41" value="1"> ب) Binary Cross-Entropy</label><label class="option" id="q41-opt2"><input type="radio" name="q41" value="2"> ج) Accuracy</label><label class="option" id="q41-opt3"><input type="radio" name="q41" value="3"> د) Confusion Matrix</label><div class="feedback correct" id="feedback-41" style="display: none;"></div></section><section class="question-card" id="qcard-42"><div class="question-title">43. عند التصنيف الثنائي مثل ناجح/راسب، دالة الخسارة المناسبة غالبًا هي:</div><label class="option" id="q42-opt0"><input type="radio" name="q42" value="0"> أ) Binary Cross-Entropy</label><label class="option" id="q42-opt1"><input type="radio" name="q42" value="1"> ب) MSE فقط دائمًا</label><label class="option" id="q42-opt2"><input type="radio" name="q42" value="2"> ج) MAE فقط دائمًا</label><label class="option" id="q42-opt3"><input type="radio" name="q42" value="3"> د) Pearson</label><div class="feedback correct" id="feedback-42" style="display: none;"></div></section><section class="question-card" id="qcard-43"><div class="question-title">44. الـ Epoch تعني:</div><label class="option" id="q43-opt0"><input type="radio" name="q43" value="0"> أ) مرور النموذج على بيانات التدريب دورة كاملة</label><label class="option" id="q43-opt1"><input type="radio" name="q43" value="1"> ب) عينة واحدة فقط</label><label class="option" id="q43-opt2"><input type="radio" name="q43" value="2"> ج) عدد الأعمدة</label><label class="option" id="q43-opt3"><input type="radio" name="q43" value="3"> د) قيمة الانحياز</label><div class="feedback correct" id="feedback-43" style="display: none;"></div></section><section class="question-card" id="qcard-44"><div class="question-title">45. إذا كان عدد عينات التدريب N وحجم الدفعة B، فإن عدد التكرارات في الحقبة الواحدة يساوي تقريبًا:</div><label class="option" id="q44-opt0"><input type="radio" name="q44" value="0"> أ) N ÷ B</label><label class="option" id="q44-opt1"><input type="radio" name="q44" value="1"> ب) N × B</label><label class="option" id="q44-opt2"><input type="radio" name="q44" value="2"> ج) B ÷ N</label><label class="option" id="q44-opt3"><input type="radio" name="q44" value="3"> د) N + B دائمًا</label><div class="feedback correct" id="feedback-44" style="display: none;"></div></section><section class="question-card" id="qcard-45"><div class="question-title">46. معدل التعلم Learning Rate يتحكم في:</div><label class="option" id="q45-opt0"><input type="radio" name="q45" value="0"> أ) حجم خطوة تحديث الأوزان</label><label class="option" id="q45-opt1"><input type="radio" name="q45" value="1"> ب) عدد الأعمدة</label><label class="option" id="q45-opt2"><input type="radio" name="q45" value="2"> ج) حجم ملف PDF</label><label class="option" id="q45-opt3"><input type="radio" name="q45" value="3"> د) نوع البيانات فقط</label><div class="feedback correct" id="feedback-45" style="display: none;"></div></section><section class="question-card" id="qcard-46"><div class="question-title">47. إذا كان معدل التعلم كبيرًا جدًا فقد يؤدي إلى:</div><label class="option" id="q46-opt0"><input type="radio" name="q46" value="0"> أ) عدم استقرار التدريب أو تجاوز الحل الأفضل</label><label class="option" id="q46-opt1"><input type="radio" name="q46" value="1"> ب) توقف البيانات عن الظهور</label><label class="option" id="q46-opt2"><input type="radio" name="q46" value="2"> ج) حذف طبقة الإخراج</label><label class="option" id="q46-opt3"><input type="radio" name="q46" value="3"> د) تحويل التصنيف إلى تجميع</label><div class="feedback correct" id="feedback-46" style="display: none;"></div></section><section class="question-card" id="qcard-47"><div class="question-title">48. فرط التخصيص Overfitting يعني أن النموذج:</div><label class="option" id="q47-opt0"><input type="radio" name="q47" value="0"> أ) يحفظ بيانات التدريب جيدًا لكنه يعمم بشكل ضعيف على بيانات جديدة</label><label class="option" id="q47-opt1"><input type="radio" name="q47" value="1"> ب) لا يتعلم أي شيء</label><label class="option" id="q47-opt2"><input type="radio" name="q47" value="2"> ج) لا يحتوي على أوزان</label><label class="option" id="q47-opt3"><input type="radio" name="q47" value="3"> د) يعمل فقط بدون بيانات</label><div class="feedback correct" id="feedback-47" style="display: none;"></div></section><section class="question-card" id="qcard-48"><div class="question-title">49. الإيقاف المبكر Early Stopping يراقب غالبًا:</div><label class="option" id="q48-opt0"><input type="radio" name="q48" value="0"> أ) خسارة التحقق val_loss</label><label class="option" id="q48-opt1"><input type="radio" name="q48" value="1"> ب) اسم الملف</label><label class="option" id="q48-opt2"><input type="radio" name="q48" value="2"> ج) عدد الصور فقط</label><label class="option" id="q48-opt3"><input type="radio" name="q48" value="3"> د) حجم الشاشة</label><div class="feedback correct" id="feedback-48" style="display: none;"></div></section><section class="question-card" id="qcard-49"><div class="question-title">50. F1-Score يمثل:</div><label class="option" id="q49-opt0"><input type="radio" name="q49" value="0"> أ) المتوسط التوافقي بين Precision و Recall</label><label class="option" id="q49-opt1"><input type="radio" name="q49" value="1"> ب) عدد الصفوف</label><label class="option" id="q49-opt2"><input type="radio" name="q49" value="2"> ج) دالة تنشيط</label><label class="option" id="q49-opt3"><input type="radio" name="q49" value="3"> د) معدل التعلم فقط</label><div class="feedback correct" id="feedback-49" style="display: none;"></div></section></div>
+
+    <div class="actions">
+      <button class="primary" onclick="gradeQuiz()">تصحيح الاختبار وإظهار النتيجة</button>
+      <button class="secondary" onclick="resetQuiz()">إعادة المحاولة</button>
+      <button class="secondary" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+
+    <section id="result" class="result good" style="display: none;">
+        <div>النتيجة النهائية  </div>
+        <div class="summary-grid">
+          <div class="metric"><strong>50</strong><span>إجابات صحيحة</span></div>
+          <div class="metric"><strong>0</strong><span>إجابات خاطئة / غير محلولة</span></div>
+          <div class="metric"><strong>50</strong><span>أسئلة تمت الإجابة عنها</span></div>
+          <div class="metric"><strong>100%</strong><span>النسبة النهائية</span></div>
+        </div>
+      </section>
+  </main>
+
+  <script>
+    const questions = [{"q": "ما الهدف الأساسي من الذكاء الاصطناعي؟", "options": ["تخزين الملفات فقط", "تطوير أنظمة تنفذ مهام تتطلب قدرات ذهنية شبيهة بالبشر", "استبدال قواعد البيانات", "تشغيل الأجهزة دون بيانات"], "answer": 1}, {"q": "أي مما يلي يعد فرعًا رئيسيًا من الذكاء الاصطناعي؟", "options": ["التعلم الآلي", "الطباعة", "التشفير اليدوي", "تصميم الشعارات"], "answer": 0}, {"q": "في التعلم الآلي، يتعلم النظام عادةً من:", "options": ["الألوان فقط", "البيانات والأمثلة السابقة", "أسماء الملفات", "سرعة المعالج فقط"], "answer": 1}, {"q": "ما المقصود بالنموذج Model في تعلم الآلة؟", "options": ["ملف صور", "القواعد أو العلاقات التي تعلمها النظام من البيانات", "جهاز إدخال", "قاعدة بيانات فارغة"], "answer": 1}, {"q": "إذا تعلم النظام من الأزواج: 2→4، 4→8، 6→12، فما القيمة المتوقعة عند 10؟", "options": ["10", "15", "20", "30"], "answer": 2}, {"q": "تدريب نظام على رسائل مصنفة مسبقًا Spam / Not Spam يعد مثالًا على:", "options": ["التعلم المراقب", "التعلم غير المراقب", "التعلم المعزز فقط", "تنظيف البيانات"], "answer": 0}, {"q": "التعلم غير المراقب يعتمد على بيانات:", "options": ["مسماة بالكامل", "غير مسماة", "محذوفة", "اختبار فقط"], "answer": 1}, {"q": "أي مثال يناسب التعلم غير المراقب؟", "options": ["تصنيف صور قطط وكلاب مع تسميات", "تجميع العملاء حسب سلوك الشراء", "تدريب سيارة بمكافآت وعقوبات", "حساب دالة الخسارة"], "answer": 1}, {"q": "التعلم شبه المراقب يستخدم:", "options": ["بيانات مسماة فقط", "بيانات غير مسماة فقط", "كمية صغيرة مسماة وكمية كبيرة غير مسماة", "بيانات اختبار فقط"], "answer": 2}, {"q": "التعلم المعزز يعتمد أساسًا على:", "options": ["التجربة والخطأ والمكافآت والعقوبات", "حذف البيانات", "ترتيب الأعمدة", "الرسم البياني فقط"], "answer": 0}, {"q": "ما وظيفة بيانات التدريب؟", "options": ["تعليم النموذج واكتشاف الأنماط", "حذف النموذج", "منع التنبؤ", "تغيير اسم المشروع"], "answer": 0}, {"q": "خوارزمية التعلم هي:", "options": ["طريقة رياضية وإجرائية يتبعها النموذج للتعلم", "صورة في العرض", "نوع من الملفات", "قيمة عشوائية لا تتغير"], "answer": 0}, {"q": "دالة الخسارة Loss Function تقيس:", "options": ["حجم الملف", "مقدار الخطأ بين التوقع والقيمة الحقيقية", "عدد الصفحات", "سرعة الإنترنت"], "answer": 1}, {"q": "الهدف من التحسين Optimization هو:", "options": ["زيادة الخطأ", "تقليل قيمة دالة الخسارة بتعديل المعاملات", "حذف بيانات التدريب", "إيقاف النموذج قبل التدريب"], "answer": 1}, {"q": "أي مرحلة تأتي أولًا في دورة حياة تعلم الآلة؟", "options": ["نشر النموذج", "تحديد المشكلة", "مراقبة النموذج", "تحسين المعاملات"], "answer": 1}, {"q": "الهدف من تنظيف البيانات هو معالجة:", "options": ["القيم المفقودة والشاذة والتكرار والضوضاء", "لون المخطط فقط", "اسم النموذج فقط", "نوع المعالج"], "answer": 0}, {"q": "التحليل الاستكشافي للبيانات EDA يهدف إلى:", "options": ["فهم بنية البيانات والعلاقات والأنماط", "تدريب النموذج مباشرة دون فحص", "حذف كل الأعمدة", "اختيار اسم المشروع"], "answer": 0}, {"q": "في تقسيم البيانات Train/Validation/Test، تستخدم بيانات Test من أجل:", "options": ["تدريب النموذج", "تقييم الأداء الحقيقي بعد اكتمال البناء", "حذف النموذج", "زيادة التحيز"], "answer": 1}, {"q": "في مثال الرسائل المزعجة، مقياس Recall مهم لأنه يقيس:", "options": ["حجم الرسالة", "قدرة النموذج على اكتشاف الحالات الإيجابية الحقيقية", "عدد الأعمدة", "زمن التدريب فقط"], "answer": 1}, {"q": "الشبكات العصبية الاصطناعية ANN مستوحاة من:", "options": ["قواعد البيانات", "الدماغ البشري والخلايا العصبية", "الطابعات", "الجداول فقط"], "answer": 1}, {"q": "تتكون ANN عادةً من:", "options": ["طبقة إدخال وطبقات مخفية وطبقة إخراج", "ملف واحد فقط", "جدول Excel فقط", "ذاكرة خارجية فقط"], "answer": 0}, {"q": "تتعلم الشبكات العصبية من خلال:", "options": ["تعديل الأوزان بين العقد", "تغيير اسم الأعمدة فقط", "حذف الطبقات", "إلغاء المدخلات"], "answer": 0}, {"q": "ما الفرق الأساسي بين ANN والدماغ البشري؟", "options": ["ANN نسخة مطابقة للدماغ", "ANN تبسيط مستوحى من الدماغ وليست محاكاة دقيقة", "الدماغ لا يتعلم", "ANN لا تحتوي على أوزان"], "answer": 1}, {"q": "التعلم العميق Deep Learning يتميز بأنه:", "options": ["يستخدم طبقات مخفية كثيرة", "لا يستخدم بيانات", "يعمل دون نموذج", "لا يحتاج تدريبًا"], "answer": 0}, {"q": "من مزايا التعلم العميق أنه:", "options": ["يستخرج الميزات تلقائيًا من البيانات الخام", "يمنع استخدام الصور", "لا يعمل مع النصوص", "يعمل فقط مع البيانات الصغيرة جدًا"], "answer": 0}, {"q": "الخلية العصبية الاصطناعية تتكون من:", "options": ["مدخلات، أوزان، انحياز، مجموع موزون، دالة تنشيط، مخرج", "صورة وصوت فقط", "جدول واسم ملف", "معالج وذاكرة فقط"], "answer": 0}, {"q": "وظيفة الأوزان Weights هي:", "options": ["تحديد أهمية كل مدخل في التأثير على الناتج", "حذف المدخلات", "تحويل النص إلى صورة", "منع التعلم"], "answer": 0}, {"q": "الانحياز Bias يضاف إلى المجموع الموزون من أجل:", "options": ["زيادة المرونة في اتخاذ القرار", "حذف النموذج", "تقليل عدد الصفحات", "جعل كل الأوزان صفرًا"], "answer": 0}, {"q": "دالة التنشيط Activation Function تساعد الشبكة على:", "options": ["إدخال لاخطية واتخاذ قرار مناسب", "حذف البيانات", "جعل كل العلاقات خطية فقط", "إلغاء المخرجات"], "answer": 0}, {"q": "إذا أزلنا دوال التنشيط من شبكة عميقة، فإنها غالبًا تصبح مكافئة تقريبًا لـ:", "options": ["نموذج خطي مهما زاد عدد الطبقات", "نموذج غير محدود التعقيد", "قاعدة بيانات", "مصفوفة ارتباط فقط"], "answer": 0}, {"q": "متجه الميزات Feature Vector يمثل:", "options": ["القيم الرقمية التي تصف عينة واحدة للنموذج", "اسم الطالب فقط", "مخرجات النموذج فقط", "عدد الحقب فقط"], "answer": 0}, {"q": "في بناء مدخلات النموذج، الرمز X يشير عادةً إلى:", "options": ["الميزات أو المدخلات", "المتغير الهدف", "دالة الخسارة", "المخرجات النهائية فقط"], "answer": 0}, {"q": "الرمز y في بناء النموذج يشير غالبًا إلى:", "options": ["المتغير الهدف أو التسمية الصحيحة", "عدد الأعمدة", "معدل التعلم", "حجم الدفعة"], "answer": 0}, {"q": "في التحليل الاستكشافي، df.shape يعطي:", "options": ["عدد الصفوف والأعمدة", "دقة النموذج", "قيمة الخسارة", "عدد الطبقات المخفية"], "answer": 0}, {"q": "فحص القيم المفقودة مهم لأنه:", "options": ["يكشف نقصًا قد يؤثر على التدريب والتحليل", "يزيد حجم البيانات فقط", "يغير نوع دالة التنشيط", "يحذف النموذج تلقائيًا"], "answer": 0}, {"q": "Pearson Correlation مناسب غالبًا لـ:", "options": ["العلاقات الخطية والبيانات الرقمية", "الصور غير الرقمية فقط", "النصوص الخام فقط", "العلاقات العشوائية فقط"], "answer": 0}, {"q": "Spearman Correlation مناسب عندما تكون العلاقة:", "options": ["رتبية أو ليست خطية تمامًا", "خطية فقط", "بلا ترتيب", "بين صور فقط"], "answer": 0}, {"q": "التغذية الأمامية Forward Propagation تعني:", "options": ["انتقال المدخلات عبر الطبقات لإنتاج توقع", "تعديل الأوزان بعد الخطأ فقط", "حذف الخسارة", "تقسيم البيانات"], "answer": 0}, {"q": "داخل الطبقة الكثيفة Dense Layer يتم عادةً حساب:", "options": ["المجموع الموزون ثم تطبيق دالة التنشيط", "حذف كل المدخلات", "حفظ الملف فقط", "إيقاف التدريب"], "answer": 0}, {"q": "التقييس Scaling يساعد في الشبكات العصبية لأنه:", "options": ["يجعل القيم في نطاق مناسب ويسهل التدريب", "يحذف الهدف y", "يمنع استخدام دوال التنشيط", "يجعل النموذج لا يحتاج بيانات"], "answer": 0}, {"q": "التنبؤ قبل التدريب يكون غالبًا غير موثوق لأن:", "options": ["الأوزان لم تتعلم بعد من البيانات", "دالة الخسارة غير موجودة دائمًا", "البيانات تكون محذوفة", "لا توجد طبقات إدخال"], "answer": 0}, {"q": "عند التنبؤ بقيمة رقمية مستمرة مثل سعر منزل، دالة الخسارة المناسبة غالبًا هي:", "options": ["Mean Squared Error", "Binary Cross-Entropy", "Accuracy", "Confusion Matrix"], "answer": 0}, {"q": "عند التصنيف الثنائي مثل ناجح/راسب، دالة الخسارة المناسبة غالبًا هي:", "options": ["Binary Cross-Entropy", "MSE فقط دائمًا", "MAE فقط دائمًا", "Pearson"], "answer": 0}, {"q": "الـ Epoch تعني:", "options": ["مرور النموذج على بيانات التدريب دورة كاملة", "عينة واحدة فقط", "عدد الأعمدة", "قيمة الانحياز"], "answer": 0}, {"q": "إذا كان عدد عينات التدريب N وحجم الدفعة B، فإن عدد التكرارات في الحقبة الواحدة يساوي تقريبًا:", "options": ["N ÷ B", "N × B", "B ÷ N", "N + B دائمًا"], "answer": 0}, {"q": "معدل التعلم Learning Rate يتحكم في:", "options": ["حجم خطوة تحديث الأوزان", "عدد الأعمدة", "حجم ملف PDF", "نوع البيانات فقط"], "answer": 0}, {"q": "إذا كان معدل التعلم كبيرًا جدًا فقد يؤدي إلى:", "options": ["عدم استقرار التدريب أو تجاوز الحل الأفضل", "توقف البيانات عن الظهور", "حذف طبقة الإخراج", "تحويل التصنيف إلى تجميع"], "answer": 0}, {"q": "فرط التخصيص Overfitting يعني أن النموذج:", "options": ["يحفظ بيانات التدريب جيدًا لكنه يعمم بشكل ضعيف على بيانات جديدة", "لا يتعلم أي شيء", "لا يحتوي على أوزان", "يعمل فقط بدون بيانات"], "answer": 0}, {"q": "الإيقاف المبكر Early Stopping يراقب غالبًا:", "options": ["خسارة التحقق val_loss", "اسم الملف", "عدد الصور فقط", "حجم الشاشة"], "answer": 0}, {"q": "F1-Score يمثل:", "options": ["المتوسط التوافقي بين Precision و Recall", "عدد الصفوف", "دالة تنشيط", "معدل التعلم فقط"], "answer": 0}];
+
+    const letters = ["أ", "ب", "ج", "د"];
+    const quizEl = document.getElementById("quiz");
+
+    function renderQuiz() {
+      quizEl.innerHTML = "";
+      questions.forEach((item, i) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.id = `qcard-${i}`;
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.textContent = `${i + 1}. ${item.q}`;
+        card.appendChild(title);
+
+        item.options.forEach((opt, j) => {
+          const label = document.createElement("label");
+          label.className = "option";
+          label.id = `q${i}-opt${j}`;
+          label.innerHTML = `<input type="radio" name="q${i}" value="${j}"> ${letters[j]}) ${opt}`;
+          card.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${i}`;
+        card.appendChild(feedback);
+
+        quizEl.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      let answered = 0;
+
+      questions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const feedback = document.getElementById(`feedback-${i}`);
+
+        item.options.forEach((_, j) => {
+          const optLabel = document.getElementById(`q${i}-opt${j}`);
+          optLabel.classList.remove("correct-option", "wrong-option");
+        });
+
+        if (!selected) {
+          feedback.style.display = "block";
+          feedback.className = "feedback unanswered";
+          feedback.textContent = `لم تتم الإجابة. الإجابة الصحيحة: ${letters[item.answer]}) ${item.options[item.answer]}`;
+          document.getElementById(`q${i}-opt${item.answer}`).classList.add("correct-option");
+          return;
+        }
+
+        answered++;
+        const chosen = Number(selected.value);
+
+        if (chosen === item.answer) {
+          score++;
+          feedback.style.display = "block";
+          feedback.className = "feedback correct";
+          feedback.textContent = "إجابة صحيحة ✅";
+          document.getElementById(`q${i}-opt${chosen}`).classList.add("correct-option");
+        } else {
+          feedback.style.display = "block";
+          feedback.className = "feedback wrong";
+          feedback.textContent = `إجابة خاطئة ❌ — الإجابة الصحيحة: ${letters[item.answer]}) ${item.options[item.answer]}`;
+          document.getElementById(`q${i}-opt${chosen}`).classList.add("wrong-option");
+          document.getElementById(`q${i}-opt${item.answer}`).classList.add("correct-option");
+        }
+      });
+
+      const total = questions.length;
+      const wrong = total - score;
+      const percent = Math.round((score / total) * 100);
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentId = document.getElementById("studentId").value.trim();
+
+      const result = document.getElementById("result");
+      result.style.display = "block";
+      result.className = "result " + (percent >= 80 ? "good" : percent >= 60 ? "mid" : "bad");
+
+      result.innerHTML = `
+        <div>النتيجة النهائية ${studentName ? "للطالب: " + studentName : ""} ${studentId ? " - " + studentId : ""}</div>
+        <div class="summary-grid">
+          <div class="metric"><strong>${score}</strong><span>إجابات صحيحة</span></div>
+          <div class="metric"><strong>${wrong}</strong><span>إجابات خاطئة / غير محلولة</span></div>
+          <div class="metric"><strong>${answered}</strong><span>أسئلة تمت الإجابة عنها</span></div>
+          <div class="metric"><strong>${percent}%</strong><span>النسبة النهائية</span></div>
+        </div>
+      `;
+
+      result.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      if (!confirm("هل تريد إعادة الاختبار ومسح الإجابات الحالية؟")) return;
+      document.querySelectorAll("input[type='radio']").forEach(r => r.checked = false);
+      document.querySelectorAll(".feedback").forEach(f => {
+        f.style.display = "none";
+        f.textContent = "";
+      });
+      document.querySelectorAll(".option").forEach(o => o.classList.remove("correct-option", "wrong-option"));
+      document.getElementById("result").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+
+
+</body></html>
